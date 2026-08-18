@@ -1,0 +1,1 @@
+* **Nikolaos Anastasiou, Spyros Kondylatos and Ioannis Papoutsis**, *"Wildfire Spread Forecasting With Deep Learning,"* in IEEE Access, vol. 14, pp. 51361-51373, 2026, [doi: 10.1109/ACCESS.2026.3679978](https://ieeexplore.ieee.org/document/11471730).

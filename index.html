@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- EDIT: your name, role and one-line summary (shown in search results and link previews) -->
+<title>Nikolaos Anastasiou, geoinformatics and machine learning</title>
+<meta name="description" content="Portfolio and CV of Nikolaos Anastasiou, a geoinformatics engineer who uses deep learning and satellite data to study wildfires.">
+<meta property="og:title" content="Nikolaos Anastasiou, geoinformatics and machine learning">
+<meta property="og:description" content="Wildfire research with deep learning and satellite data: experience, projects and publications.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nikos230.github.io/">
+<meta property="og:image" content="https://nikos230.github.io/images/wildfire-spread.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b7dfc6'/%3E%3Cpath d='M5 9h14v4H5zM11 15h16v4H11zM17 21h10v4H17z' fill='%231d1a4b'/%3E%3C/svg%3E">
+<!-- Commissioner covers Latin, Greek and Cyrillic -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/commissioner@5/full.css">
+
+<style>
+  /* EDIT: change the whole look from here */
+  :root {
+    --hero: #b7dfc6;
+    --ink: #1d1a4b;
+    --ink-soft: #55527a;
+    --berry: #c2255c;
+    --paper: #ffffff;
+    --line: #d9d8e6;
+    --font: "Commissioner Variable", "Segoe UI", system-ui, sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+
+    /* EDIT: first and last year on the timeline */
+    --start: 2020;
+    --end: 2027;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 5; }
+
+  /* Hero */
+  .hero { background: var(--hero); padding: 1.5rem var(--gutter) 3rem; }
+  .nav { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; font-weight: 500; }
+  .nav a { padding: .4rem 0; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 3rem; }
+  .profiles { font-weight: 700; }
+  h1 {
+    font-size: clamp(2.4rem, 5.5vw, 5.5rem); line-height: .95; font-weight: 800;
+    letter-spacing: -.035em; margin: clamp(2rem, 4vw, 3.5rem) 0 0 -.02em;
+    font-variation-settings: "FLAR" 100, "VOLM" 100;
+  }
+  .intro {
+    display: grid; grid-template-columns: minmax(0, 38rem) auto; justify-content: space-between;
+    align-items: end; gap: 1.5rem 3rem; margin: 1.75rem 0 3rem;
+  }
+  .intro p { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.4; font-weight: 500; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .button {
+    font: 600 1rem/1 var(--font); padding: .95rem 1.25rem; border: 2px solid var(--ink);
+    background: none; color: var(--ink); text-decoration: none; cursor: pointer;
+  }
+  .button.main, .button:hover { background: var(--ink); color: #fff; }
+  .button.main:hover { background: var(--berry); border-color: var(--berry); }
+
+  /* Timeline: each bar is placed by its --from and --to values */
+  .timeline { --span: calc(var(--end) - var(--start)); }
+  .years, .lane { position: relative; }
+  .years { height: 2rem; font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .years li { position: absolute; left: calc((var(--y) - var(--start)) / var(--span) * 100%); }
+  .lanes {
+    background: repeating-linear-gradient(to right, rgb(29 26 75 / .28) 0 1px, transparent 1px calc(100% / var(--span)));
+    padding: .75rem 0;
+  }
+  .lane { height: 3.4rem; }
+  .bar {
+    position: absolute; top: .25rem; bottom: .25rem;
+    left: calc((var(--from) - var(--start)) / var(--span) * 100%);
+    width: calc((var(--to) - var(--from)) / var(--span) * 100% - 3px);
+    display: flex; align-items: center; padding: 0 .8rem; overflow: hidden;
+    font-weight: 600; font-size: .98rem; line-height: 1.15; text-decoration: none;
+    background: var(--ink); color: #fff;
+  }
+  .study .bar { background: #fff; color: var(--ink); }
+  /* The work lane has two rows, so neighbouring labels don't collide */
+  .lane.work { height: 6.8rem; }
+  .work .bar { bottom: auto; height: 2.9rem; }
+  .work .bar.second { top: 3.65rem; }
+  /* Short bars carry their label beside them */
+  .bar.short { overflow: visible; padding: 0; }
+  .bar.short span { position: absolute; color: var(--ink); white-space: nowrap; }
+  .bar.before span { right: calc(100% + .6rem); }
+  .bar.after span { left: calc(100% + .6rem); }
+  .bar:hover { text-decoration: underline; }
+  .key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1rem; font-weight: 500; }
+  .key span::before { content: ""; display: inline-block; width: .85rem; height: .85rem; margin-right: .5rem; background: var(--c); }
+
+  /* Sections */
+  main section { padding: clamp(3.5rem, 8vw, 7rem) var(--gutter) 0; }
+  h2 {
+    font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1; font-weight: 750; letter-spacing: -.03em;
+    font-variation-settings: "FLAR" 100, "VOLM" 60; margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+  h3 { font-size: 1.4rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+
+  .entry {
+    display: grid; grid-template-columns: 13rem minmax(0, 42rem); gap: .5rem 3rem;
+    padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem;
+  }
+  /* The two degrees sit together as one group */
+  #education .entry + .entry { border-top: 0; padding-top: 0; }
+  .entry .when, .entry .where { color: var(--ink-soft); }
+  .entry .when { padding-top: .2rem; }
+  .entry ul { list-style: disc; padding-left: 1.15rem; margin-top: .75rem; }
+  .entry li + li { margin-top: .35rem; }
+
+  /* Projects */
+  .project {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+    align-items: center; scroll-margin-top: 1rem;
+  }
+  .project + .project { margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .project figure { margin: 0; }
+  .project img, .project svg { display: block; width: 100%; height: auto; }
+  .project figcaption { margin-top: .6rem; font-size: .92rem; line-height: 1.45; color: var(--ink-soft); }
+  .project h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+  .project p { margin-top: .75rem; max-width: 34rem; }
+  .project .made { color: var(--ink-soft); }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; font-weight: 600; }
+
+  .entry p + p, .entry ul + p { margin-top: .75rem; }
+  .entry h3 + p { margin-top: 0; }
+  .entry .links { margin-top: .75rem; }
+  .more { margin-top: clamp(2.5rem, 6vw, 5rem); }
+
+  /* Skills */
+  .skills > div { display: grid; grid-template-columns: 13rem minmax(0, 42rem); gap: .25rem 3rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  .skills dt { font-weight: 700; }
+
+  /* Contact */
+  footer { background: var(--ink); color: #fff; margin-top: clamp(4rem, 9vw, 8rem); padding: clamp(3rem, 7vw, 6rem) var(--gutter); }
+  footer h2 { margin-bottom: 1.25rem; }
+  footer p { max-width: 36rem; }
+  footer .mail { display: inline-block; margin: 1.5rem 0; font-size: clamp(1.4rem, 4vw, 2.75rem); font-weight: 700; color: var(--hero); overflow-wrap: anywhere; }
+  footer :focus-visible { outline-color: var(--hero); }
+
+  /* Phones: the timeline turns upright */
+  @media (max-width: 760px) {
+    .intro, .project { grid-template-columns: minmax(0, 1fr); }
+    .entry, .skills > div { grid-template-columns: minmax(0, 1fr); }
+    .timeline { display: grid; grid-template-columns: 3.25rem 1fr; }
+    .years { height: 38rem; }
+    .years li { left: 0; top: calc((var(--y) - var(--start)) / var(--span) * 100%); line-height: 1; padding-top: .3rem; }
+    .lanes {
+      height: 38rem; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr);
+      background: repeating-linear-gradient(to bottom, rgb(29 26 75 / .28) 0 1px, transparent 1px calc(100% / var(--span)));
+    }
+    .lane, .lane.work { height: 100%; }
+    .bar, .work .bar, .work .bar.second {
+      left: .2rem; right: .2rem; width: auto; bottom: auto; align-items: flex-start; padding: .55rem;
+      top: calc((var(--from) - var(--start)) / var(--span) * 100%);
+      height: calc((var(--to) - var(--from)) / var(--span) * 100% - 3px);
+      font-size: .88rem;
+    }
+    .bar.short { padding: 0; }
+    .bar.short span { left: 0; right: 0; white-space: normal; }
+    .bar.before span { bottom: calc(100% + .35rem); }
+    .bar.after span { top: calc(100% + .35rem); }
+    .key { grid-column: 1 / -1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* Printing from the browser gives a plain CV */
+  @media print {
+    @page { margin: 16mm; }
+    body { font-size: 10.5pt; line-height: 1.45; }
+    .nav, .actions, .timeline, .project figure, .links, .skip { display: none; }
+    .hero, footer { background: none; color: var(--ink); padding: 0; }
+    main section { padding: 1.5rem 0 0; }
+    h1 { font-size: 34pt; margin: 0; }
+    h2 { font-size: 17pt; margin-bottom: .6rem; break-after: avoid; }
+    h3, .project h3 { font-size: 12pt; }
+    .more { margin-top: 1rem; }
+    .intro { display: block; margin: .6rem 0 0; }
+    .intro p { font-size: 12pt; }
+    .entry, .skills > div { grid-template-columns: 8.5rem 1fr; gap: .2rem 1.5rem; padding: .7rem 0; break-inside: avoid; }
+    .project { display: block; break-inside: avoid; }
+    .project + .project { margin-top: 1rem; }
+    .project p { margin-top: .2rem; max-width: none; }
+    footer { margin-top: 1.5rem; break-inside: avoid; }
+    footer .mail { color: var(--ink); font-size: 13pt; margin: .5rem 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to experience</a>
+
+<header class="hero">
+  <div class="top">
+  <nav class="nav" aria-label="Page sections">
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#publications">Publications</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <nav class="nav profiles" aria-label="Profiles">
+    <a href="https://github.com/nikos230">GitHub</a>
+    <a href="https://www.linkedin.com/in/nikos-anastasiou/">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=iAhzIfQAAAAJ&amp;hl=en">Google Scholar</a>
+  </nav>
+  </div>
+
+  <h1>Nikolaos Anastasiou</h1>
+  <div class="intro">
+    <p>I’m a geoinformatics engineer and a data scientist currently working at Orion Lab at the National Technical University of Athens, where I am leading the creation of a dataset 
+       and the training of deep learning models to detect active fires from geostationary satellites in the Mediterranean region. My experience lies in geospatial data analysis, 
+       mostly from  optical sensors, and the creation of deep learning methods to solve environmental problems.</p>
+    <div class="actions">
+      <a class="button main" href="mailto:nikolas619065@gmail.com">Email me</a>
+      <a class="button" href="https://drive.google.com/file/d/14Y2iiOofp7HQ0eOFMNt2kgscOk6NLLzI/view?usp=sharing">Download CV</a>
+    </div>
+  </div>
+
+  <!-- EDIT: timeline. --from and --to are years. 2025 is the 2025 line; for a month add (month - 1) / 12, so June 2025 is 2025.42. -->
+  <div class="timeline">
+    <ol class="years" aria-hidden="true">
+      <li style="--y:2020">2020</li><li style="--y:2021">2021</li><li style="--y:2022">2022</li><li style="--y:2023">2023</li><li style="--y:2024">2024</li><li style="--y:2025">2025</li><li style="--y:2026">2026</li>
+    </ol>
+    <nav class="lanes" aria-label="Career timeline">
+      <div class="lane study">
+        <a class="bar" href="https://www.survey.ntua.gr/en/" target="_blank" rel="noopener" style="--from:2020; --to:2025">BSc & MSc, in Rural, Surveying and Geo&shy;informatics Engineering</a>
+        <a class="bar" href="https://dsml.ece.ntua.gr/en" target="_blank" rel="noopener" style="--from:2025; --to:2027">MSc, in Data Science and Machine Learning</a>
+      </div>
+      <div class="lane work">
+        <a class="bar short before" href="http://www.beyond-eocenter.eu/" target="_blank" rel="noopener" style="--from:2024.5; --to:2024.75"><span>Beyond Earth Observation Center</span></a>
+        <a class="bar short after" href="https://www.archimedesai.gr/en" target="_blank" rel="noopener" style="--from:2025.42; --to:2025.92"><span>Archimedes Unit</span></a>
+        <a class="bar short before second" href="https://orionlab.space.noa.gr/" target="_blank" rel="noopener" style="--from:2026.75; --to:2027"><span>Orion Lab</span></a>
+      </div>
+    </nav>
+    <div class="key" aria-hidden="true">
+      <span style="--c:#fff">Study</span>
+      <span style="--c:var(--ink)">Work</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="entry" id="orion">
+      <p class="when">Oct 2026 to present</p>
+      <div>
+        <h3>ML Researcher</h3>
+        <p class="where">Orion Lab</p>
+        <ul>
+          <li>Creating a dataset for active fire detection from the Meteosat Third Generation (MTG) satellite.</li>
+          <li>Combined multi-source hotspot data from the Greek Fire Department with ignition points extracted from VIIRS hotspots, for the whole MTG coverage area.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="archimedes">
+      <p class="when">June 2025 to Nov 2025</p>
+      <div>
+        <h3>Scholarship and collaboration with the “Preferred” team, Archimedes Unit</h3>
+        <p class="where">Athena Research Center</p>
+        <ul>
+          <li>Compared and fine-tuned SatMAE-type foundation models, pre-trained on multispectral data, for wildfire detection from SEVIRI satellite data, and compared them with convolutional neural networks.</li>
+          <li>Implemented a Masked Autoencoder with a Vision Transformer backbone in PyTorch, pre-trained with thermal satellite data.</li>
+          <li>Created an Earth observation foundation model from multi-year remote sensing data of the mesogeos region, to fine-tune for wildfire spread and fire risk tasks.</li>
+        </ul>
+        <p>Supervisor: Dr. Giorgos Giannopoulos</p>
+        <p class="links"><a href="https://github.com/nikos230/project-ieroklis">Code and datasets on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="entry" id="beyond">
+      <p class="when">July 2024 to Sept 2024</p>
+      <div>
+        <h3>Internship at Beyond Earth Observation Center</h3>
+        <p class="where">National Observatory of Athens</p>
+        <ul>
+          <li>Mapped wildfires from Sentinel-2 data in QGIS, then automated the mapping in Python with OpenDataCube, GeoPandas, Rasterio and Xarray.</li>
+          <li>Automated data extraction from daily fire department reports, from PDF to database, to calculate statistics automatically.</li>
+          <li>Developed Python tools that calculate statistics for burned areas, including land use coverage, NATURA2000 areas and previous burned areas.</li>
+          <li>Created a machine learning dataset for fire risk estimation.</li>
+          <li>Took part in two Copernicus Emergency Management Service (EMS) projects, with proposal writing, technical reporting and analysis.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+
+    <!-- EDIT: add the start month, for example "Oct 2025 to present" -->
+    <article class="entry" id="msc">
+      <p class="when">2025 to present</p>
+      <div>
+        <h3>MSc, Data Science and Machine Learning</h3>
+        <p class="where">National Technical University of Athens, School of Electrical and Computer Engineering</p>
+        <p>Courses: Deep Learning, Geospatial Data Analysis, Big Data, Data Mining, Parallel Architectures for Machine Learning.</p>
+        <p>Master’s thesis: <em>Active Fire Detection from Geostationary Satellites: Dataset and Deep Learning Models</em>.</p>
+      </div>
+    </article>
+    <!-- EDIT: add the start and end months, for example "Oct 2020 to July 2025" -->
+    <article class="entry" id="integrated-master">
+      <p class="when">2020 to 2025</p>
+      <div>
+        <h3>Combined MSc and BSc, Rural, Surveying and Geoinformatics Engineering</h3>
+        <p class="where">National Technical University of Athens, School of Rural, Surveying and Geoinformatics Engineering</p>
+        <p>Study track: Topography II and Regional-Urban Planning &amp; Development.</p>
+        <p>Diploma thesis: <em>Prediction of Wildfire Final Burned Area using Deep Learning</em>. Trained U-Net2D, U-Net3D and Vision Transformer models in PyTorch to predict the final burned area of a wildfire from its ignition point. The dataset has 28 variables, including weather, NDVI and LAI indices and previously burned areas, covering 5 days before and 5 days after each fire. Explainable AI techniques were used to analyze which variables contribute to fire spread.</p>
+        <p>Supervisor: Dr. Ioannis Papoutsis</p>
+        <p class="links">
+          <a href="https://dspace.lib.ntua.gr/xmlui/handle/123456789/63269">Thesis PDF</a>
+          <a href="https://docs.google.com/presentation/d/1XxOfR6keWjzxO7h3pfsncKNic8JAVM8u/edit?usp=sharing&amp;ouid=112384600523392747074&amp;rtpof=true&amp;sd=true">Thesis presentation</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <!-- EDIT: swap the diagram for an image when you have one, and add a links line with the repo -->
+    <article class="project" id="active-fire-mtg">
+      <figure>
+        <svg viewBox="0 0 700 420" role="img" aria-label="Diagram: MTG satellite images, Greek Fire Department records and VIIRS ignition points feed one dataset, which trains deep learning models">
+          <rect width="700" height="420" fill="#e3e1f1"/>
+          <path d="M270 90h55v240h-55M270 210h105M522 265v45" fill="none" stroke="#1d1a4b" stroke-width="4"/>
+          <g font-size="25" font-weight="600" text-anchor="middle">
+            <rect x="30" y="45" width="240" height="90" fill="#fff"/><text x="150" y="83" fill="#1d1a4b">MTG satellite</text><text x="150" y="115" fill="#1d1a4b">images</text>
+            <rect x="30" y="165" width="240" height="90" fill="#fff"/><text x="150" y="203" fill="#1d1a4b">Greek Fire</text><text x="150" y="235" fill="#1d1a4b">Department data</text>
+            <rect x="30" y="285" width="240" height="90" fill="#fff"/><text x="150" y="323" fill="#1d1a4b">VIIRS</text><text x="150" y="355" fill="#1d1a4b">ignition points</text>
+            <rect x="375" y="155" width="295" height="110" fill="#1d1a4b"/><text x="522.5" y="203" fill="#fff">Active fire</text><text x="522.5" y="235" fill="#fff">dataset</text>
+            <rect x="375" y="310" width="295" height="65" fill="#c2255c"/><text x="522.5" y="351.5" fill="#fff">Deep learning models</text>
+          </g>
+        </svg>
+        <figcaption>How the project fits together.</figcaption>
+      </figure>
+      <div>
+        <h3>Active Fire Detection MTG</h3>
+        <p>A dataset and deep learning models for detecting active fires from geostationary orbit, using the Meteosat Third Generation (MTG) satellite.</p>
+        <p>It combines hotspot data from the Greek Fire Department with ignition points extracted from VIIRS hotspots, for the whole area MTG covers.</p>
+        <p class="made">Master’s thesis, in progress</p>
+      </div>
+    </article>
+
+    <article class="project" id="wildfire-spread">
+      <figure>
+        <img src="images/wildfire-spread.jpg" width="1600" height="959" loading="lazy" alt="Satellite map of a wildfire in Spain with the real burned area outlined and two model predictions laid over it">
+        <figcaption>A fire in Spain, July 2022. White outline: area that burned. Red: U-Net3D prediction. Magenta: U-Net2D baseline prediction. Blue triangle: ignition point.</figcaption>
+      </figure>
+      <div>
+        <h3>Wildfire Spread</h3>
+        <p>An open dataset and deep learning models that predict the final burned area of a wildfire. The dataset holds about 9,500 fire events from 31 countries, from 2006 to 2022.</p>
+        <p>The best model, a U-Net3D using ten days of data, reaches an F1 score of 53.6%, against 48.3% for the one-day baseline.</p>
+        <p class="made">Python, PyTorch, mesogeos</p>
+        <p class="links"><a href="https://github.com/nikos230/WildFireSpread">GitHub repo</a> <a href="https://ieeexplore.ieee.org/document/11471730">IEEE Access paper</a></p>
+      </div>
+    </article>
+
+    <article class="project" id="burned-area-mapping">
+      <figure>
+        <img src="images/burned-area-mapping.jpg" width="1590" height="1518" loading="lazy" alt="Four maps of the same burned area on Chios: burn index, burned area polygon, severity as raster and severity as polygons">
+        <figcaption>The tool’s four outputs for the Chios fire of July 2024. Severity runs from yellow (low) to red (very high).</figcaption>
+      </figure>
+      <div>
+        <h3>Burned Area Mapping from Sentinel-2 Images</h3>
+        <p>Give it an area with four coordinates and the start date of a wildfire, and it maps the burned area automatically from Sentinel-2 data.</p>
+        <p>The output is a TIFF with the dNBR index, a shapefile with the wildfire polygon and a shapefile that grades severity in four categories.</p>
+        <p class="made">Python, Xarray, GeoPandas, odc, Rasterio, Shapely</p>
+        <p class="links"><a href="https://github.com/nikos230/Burned-Area-Mapping">GitHub repo</a></p>
+      </div>
+    </article>
+
+    <div class="more">
+      <article class="entry">
+        <h3>Burned Area Statistics Calculation</h3>
+        <div>
+          <p>A Python tool that takes the polygon of a burned area and shapefiles such as NATURA2000 or Corine Land Cover, and calculates the percentage of each category inside the burned area.</p>
+          <p class="links"><a href="https://github.com/nikos230/Burned-Area-Statictics-Calculation">GitHub repo</a></p>
+        </div>
+      </article>
+      <article class="entry">
+        <h3>Run PyTorch with AMD Radeon GPU (gfx803)</h3>
+        <div>
+          <p>A guide to running PyTorch on legacy AMD Radeon GPUs on Ubuntu 22.04. It covers driver installation, environment variables, dependencies and compiling PyTorch from source.</p>
+          <p class="links"><a href="https://github.com/nikos230/Run-Pytorch-with-AMD-Radeon-GPU">GitHub repo</a></p>
+        </div>
+      </article>
+      <article class="entry">
+        <h3>Horizontal Network Geodesy</h3>
+        <div>
+          <p>A Python script that solves 2D geodetic networks with complex geometry, using only the network points. It returns a PDF with the network’s geometric elements, solution parameters and a plot, and helps identify points that cause poor geometry.</p>
+          <p class="links"><a href="https://github.com/nikos230/Horizonal-Network-Geodesy">GitHub repo</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications and distinctions</h2>
+    <article class="entry">
+      <p class="when">2026</p>
+      <div>
+        <h3>Wildfire Spread Forecasting With Deep Learning</h3>
+        <p class="where">Nikolaos Anastasiou, Spyros Kondylatos and Ioannis Papoutsis</p>
+        <p>IEEE Access, vol. 14, pp. 51361–51373. <a href="https://ieeexplore.ieee.org/document/11471730">doi: 10.1109/ACCESS.2026.3679978</a></p>
+        <p>Also accepted at the Greeks in AI Conference, 2026.</p>
+      </div>
+    </article>
+    <article class="entry">
+      <p class="when">Academic year 2021–2022</p>
+      <div>
+        <h3>X. Papakyriakopoulou Prize</h3>
+        <p class="where">School of Applied Mathematical and Physical Sciences, NTUA</p>
+        <p>Awarded to the top-performing student in mathematics courses across all schools of the National Technical University of Athens.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills and languages</h2>
+    <dl class="skills">
+      <div><dt>Programming</dt><dd>Python, R</dd></div>
+      <div><dt>Frameworks</dt><dd>Xarray, GeoPandas, Pandas, NumPy, Matplotlib, PyTorch, Scikit-Learn, PySpark</dd></div>
+      <div><dt>Programs</dt><dd>QGIS, ArcGIS, VS Code, Zed Editor, Git, Spark, LaTeX, AutoCAD</dd></div>
+      <div><dt>Languages</dt><dd>Greek (native), English (C2)</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <a class="mail" href="mailto:nikolas619065@gmail.com">nikolas619065@gmail.com</a>
+  <p class="links">
+    <a href="https://github.com/nikos230">GitHub</a>
+    <a href="https://www.linkedin.com/in/nikos-anastasiou/">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=iAhzIfQAAAAJ&amp;hl=en">Google Scholar</a>
+  </p>
+</footer>
+</body>
+</html>
